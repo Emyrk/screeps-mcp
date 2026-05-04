@@ -41,12 +41,19 @@ export class ScreepsClientPool {
             }));
     }
     captureConsoleEvent(profileName, event) {
-        const timestamp = this.dependencies.now?.() ?? Date.now();
-        appendConsoleLines(this.getConsoleBuffer(profileName), profileName, 'log', event.data.messages.log, timestamp);
-        appendConsoleLines(this.getConsoleBuffer(profileName), profileName, 'result', event.data.messages.results, timestamp);
+        try {
+            const timestamp = this.dependencies.now?.() ?? Date.now();
+            const messages = event?.data?.messages;
+            if (!messages) return;
+            appendConsoleLines(this.getConsoleBuffer(profileName), profileName, 'log', messages.log, timestamp);
+            appendConsoleLines(this.getConsoleBuffer(profileName), profileName, 'result', messages.results, timestamp);
+        } catch (err) {
+            console.error('[screeps-mcp] captureConsoleEvent error:', err?.message ?? err);
+        }
     }
 }
 function appendConsoleLines(buffer, profileName, kind, lines, timestamp) {
+    if (!Array.isArray(lines)) return;
     for (const line of lines) {
         buffer.append({ timestamp, profile: profileName, kind, text: line });
     }

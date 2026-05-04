@@ -1,0 +1,44 @@
+{
+  "name": "@emyrk/screeps-mcp",
+  "version": "2026.4.91656-fix.1",
+  "description": "Maintenance fork of screeps-mcp with bugfixes (upstream repo deleted). Model Context Protocol server for Screeps: World.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "screeps-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "PATCHES.md"
+  ],
+  "keywords": [
+    "screeps",
+    "screeps-world",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "automation",
+    "game"
+  ],
+  "author": "Khochawongwat (original), Emyrk (fork maintainer)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Emyrk/screeps-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Emyrk/screeps-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Emyrk/screeps-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "screeps-api": "^1.16.1",
+    "zod": "^4.1.12"
+  }
+}
